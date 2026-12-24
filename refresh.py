@@ -16,7 +16,6 @@ def rows(name):
         need = {'title.ratings':3,'title.basics':9,'title.episode':4,'title.akas':8,'title.principals':6,'name.basics':6}[name]
         if len(head) < need: sys.exit(f'{name} has changed its layout: {head}')
         for line in t: yield line.rstrip('\n').split('\t')
-FIXED_TIME = {'tt3914054'}  # IMDb lists the wrong episode length
 def korean(n):  # one spelling per actor: 'Go-eun Kim' becomes 'Kim Go-eun'
     w = n.split(' ')
     return f'{w[1]} {w[0].capitalize()}' if len(w) == 2 and '-' in w[0] and '-' not in w[1] else n
@@ -53,28 +52,35 @@ for r in rows('title.basics'):
     if typ not in KIND or i not in rate: continue
     k, y, end = KIND[typ], num(y), num(end); g = ''.join(dict.fromkeys(GENRE.get(x, '') for x in gs.split(',')))
     if i in have:
-        h = have[i]; h[5] = end or h[5]; h[8] = h[8] if i in FIXED_TIME else num(mins) or h[8]; h[9] = ''.join(dict.fromkeys(h[9] + g))[:5]
+        h = have[i]; h[5] = end or h[5]; h[8] = h[8] or num(mins); h[9] = ''.join(dict.fromkeys(h[9] + g))[:5]
     elif adult == '0' and y and 'Adult' not in gs and rate[i][1] >= (200 if y >= NOW.year - 2 else 1000):
         new[i] = [i, title, orig if orig != title else 0, k, y, end, 0, 0, num(mins), g, 'xx']
 for i, r in list(have.items()) + list(new.items()):
     if i in rate: r[6], r[7] = rate[i]
 allr = {**have, **new}
 
-# episode counts, released or listed
-eps = defaultdict(int); per_season = defaultdict(lambda: defaultdict(int))
-for r in rows('title.episode'):
-    if r[1] in allr and num(r[2]) > 0: eps[r[1]] += 1; per_season[r[1]][num(r[2])] += 1
-for i, n in eps.items():
-    r = allr[i]
-    while len(r) < 14: r.append(0)
-    r[12] = max(n, r[12]) if r[11] else n
+# Series whose later seasons are separate entries in this diary: count the first season only.
+names = {str(r[1]).lower() for r in allr.values()} | {str(z.get('title', '')).lower() for z in load('new-titles')}
+later = {re.split(r' (?:season|part) \d', n)[0] for n in names if re.search(r' (?:season|part) \d', n)}
+KEEP = {'tt6611916', 'tt10795658', 'tt20234568', 'tt6468322', 'tt11769304', 'tt6461346'} | {i for i, r in allr.items() if r[3] in (1, 2) and str(r[1]).lower() in later}
 
-# season lists; a few series are counted another way in this diary, so they stay as they are
-KEEP = {'tt6611916', 'tt10795658', 'tt20234568', 'tt6468322', 'tt11769304', 'tt6461346'}
+# Episodes. A running series counts only episodes that people have rated, since IMDb also lists ones that are not out yet.
+listed, aired = defaultdict(lambda: defaultdict(int)), defaultdict(lambda: defaultdict(int))
+for r in rows('title.episode'):
+    if r[1] in allr and num(r[2]) > 0 and num(r[3]) > 0:
+        listed[r[1]][num(r[2])] += 1
+        if r[0] in rate: aired[r[1]][num(r[2])] += 1
 season = dict(load('seasons'))
-for i, s in per_season.items():
+for i, full in listed.items():
+    r = allr[i]; over = r[3] == 2 or 0 < r[5] < NOW.year
+    s = full if over else aired[i]
+    if not s: continue
+    while len(r) < 14: r.append(0)
+    if i in KEEP:
+        r[12] = r[12] if r[12] > 1 else s.get(1, 0); continue
+    if not (over and r[12] > 1): r[12] = max(sum(s.values()), r[12])   # finished series keep a count that is already there
     a = [s[k] for k in sorted(s)]
-    if i not in KEEP and len(a) > 1 and sorted(s) == list(range(1, len(a) + 1)) and sum(a) >= sum(season.get(i, [])): season[i] = a
+    if len(a) > 1 and sorted(s) == list(range(1, len(a) + 1)) and not (over and i in season) and sum(a) >= sum(season.get(i, [])): season[i] = a
 
 # language of new titles: learn from the titles already sorted
 aka = defaultdict(set)
