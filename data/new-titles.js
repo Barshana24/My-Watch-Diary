@@ -1,0 +1,24 @@
+SOLO_DATA['new-titles.json']=[
+{"id":"nwishqintheair2024","title":"Ishq in the Air","series":true,"year":2024,"language":"hi","genres":["Romance","Drama"],"people":"Shantanu Maheshwari, Medha Rana"},
+{"id":"nwabsolutevalueofromance2026","title":"Absolute Value of Romance","series":true,"year":2026,"released":"2026-04-17","language":"ko","genres":["Drama","Romance"],"people":"Kim Hyang-gi, Kim Jae-hyun, Cha Hak-yeon","minutes":60,"episodes":16},
+{"id":"nwdoctorontheedge2026","title":"Doctor on the Edge","series":true,"year":2026,"released":"2026-06-01","language":"ko","genres":["Drama","Medical","Romance"],"people":"Lee Jae-wook, Shin Ye-eun, Hong Min-ki","minutes":60,"episodes":12},
+{"id":"nwmybiasmyboss2026","title":"My Bias, My Boss","series":true,"year":2026,"released":"2026-08-03","language":"ko","genres":["Romance","Comedy"],"people":"Kang Hoon, Kim Hye-jun, Cha Woo-min","minutes":60,"episodes":12},
+{"id":"nwoverdo2026","title":"Overdo","series":true,"year":2026,"released":"2026-07-19","language":"zh","genres":["Drama","Romance"],"people":"Zhang Linghe, Wang Churan, Fu Xinbo","minutes":40,"episodes":33},
+{"id":"nwrebornrookie2026","title":"Reborn Rookie","series":true,"year":2026,"released":"2026-05-30","language":"ko","genres":["Drama","Business","Fantasy"],"people":"Lee Jun-young, Son Hyun-joo, Lee Joo-myung","minutes":60,"episodes":12},
+{"id":"nwenigma2023","title":"Enigma","series":true,"year":2023,"language":"th","genres":["Thriller","Mystery"],"minutes":50,"episodes":4},
+{"id":"nwdoctorxageofthewhitemafia2026","title":"Doctor X: Age of the White Mafia","series":true,"year":2026,"released":"2026-10-09","language":"ko","genres":["Drama","Medical","Mystery"],"people":"Kim Ji-won, Lee Jung-eun, Son Hyun-joo, Kim Woo-seok","minutes":60,"episodes":12},
+{"id":"nwtakechargeofmyheart2026","title":"Take Charge of My Heart","series":true,"year":2026,"released":"2026-10-09","language":"ko","genres":["Romance","Comedy","Fantasy"],"people":"Kim Young-kwang, Chae Soo-bin, Cha Woo-min","minutes":62,"episodes":10},
+{"id":"tt39368345","title":"Four Hands, Two Sonatas","series":true,"year":2026,"released":"2026-08-29","language":"ko","genres":["Drama","Music","Youth"],"people":"Song Kang, Lee Jun-young, Jang Gyu-ri","minutes":60,"episodes":12},
+{"id":"nwdiveintoyou2026","title":"Dive into You","series":true,"year":2026,"released":"2026-09-26","language":"ko","genres":["Fantasy","Romance","Comedy"],"people":"Kim Ji-yeon, Park Seo-ham, Jang Se-hyuk, Moon Seung-you","minutes":60,"episodes":12},
+{"id":"nwtheremarriedempress2026","title":"The Remarried Empress","series":true,"year":2026,"released":"2026-11-03","language":"ko","genres":["Fantasy","Romance"],"people":"Shin Min-a, Ju Ji-hoon, Lee Jong-suk, Lee Se-young","minutes":60,"episodes":10},
+{"id":"tt35231547","title":"How Dare You!?","series":true,"year":2026,"language":"zh","genres":["Romance","Fantasy","Comedy"],"people":"Wang Churan, Cheng Lei, Tang Xiaotian","episodes":32,"minutes":45},
+{"id":"nwsunshinethroughtherain2026","title":"Sunshine through the Rain","series":true,"year":2026,"released":"2026-11-04","language":"zh","genres":["Romance","Youth"],"people":"Yang Chaoyue, Dong Sicheng, Sun Ning","minutes":45,"episodes":24},
+{"id":"nwashopforkillersseason22026","title":"A Shop for Killers Season 2","series":true,"year":2026,"released":"2026-07-22","language":"ko","genres":["Action","Thriller"],"people":"Lee Dong-wook, Kim Hye-jun","minutes":50,"episodes":8},
+{"id":"nwlastsummer2025","title":"Last Summer","series":true,"year":2025,"language":"ko","genres":["Romance","Drama"],"people":"Lee Jae-wook, Choi Sung-eun","episodes":12,"minutes":65},
+{"id":"nwaliceinborderlandseason22022","title":"Alice in Borderland Season 2","series":true,"year":2022,"released":"2022-12-22","language":"ja","genres":["Action","Thriller","Sci-Fi"],"people":"Kento Yamazaki, Tao Tsuchiya","minutes":60,"episodes":8},
+{"id":"nwaliceinborderlandseason32025","title":"Alice in Borderland Season 3","series":true,"year":2025,"released":"2025-09-25","language":"ja","genres":["Action","Thriller","Sci-Fi"],"people":"Kento Yamazaki, Tao Tsuchiya","minutes":60,"episodes":6},
+{"id":"nwbemelodramatic2019","title":"Be Melodramatic","series":true,"year":2019,"released":"2019-08-09","language":"ko","genres":["Comedy","Romance","Drama"],"people":"Chun Woo-hee, Jeon Yeo-been, Han Ji-eun","minutes":65,"episodes":16},
+{"id":"nwwalkingonthinice2025","title":"Walking on Thin Ice","series":true,"year":2025,"language":"ko","genres":["Drama","Crime","Thriller"],"people":"Lee Young-ae, Kim Young-kwang","minutes":70,"episodes":12},
+{"id":"nwramayanapart12026","title":"Ramayana: Part 1","series":false,"year":2026,"released":"2026-11-05","language":"hi","genres":["Adventure","Drama","Fantasy"],"people":"Ranbir Kapoor, Sai Pallavi, Yash, Ravi Dubey","minutes":195,"episodes":null,"imdb":null,"mdl":null}
+]
+;
