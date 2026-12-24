@@ -290,7 +290,7 @@ const AK=new Map,realias=()=>{if(!local&&!ready)return;for(const[a,b]of AK){cons
 const addNew=a=>{const at=new Map;for(const x of T)if(x.y>=YR-3)at.set(keys(x)+(ser(x)?'s':'m')+x.y,x);
  for(const z of Array.isArray(a)?a:[]){if(!z||!z.title||!/^(tt\d+|nw[a-z0-9]+)$/.test(z.id))continue;const y=+z.year||0,k=norm(String(z.title))+(z.series?'s':'m'),had=by.get(z.id)||at.get(k+y)||at.get(k+(y-1))||at.get(k+(y+1));
   const x=had||{id:z.id,t:String(z.title),o:'',k:z.series?1:0,y,e:0,r:0,v:0,m:+z.minutes||0,g:gcode((z.genres||[]).join(',')),l:L[z.language]?z.language:'xx',md:0,ec:0,mu:0};if(+z.imdb>0&&+z.imdb<=10&&!x.v)x.r=+z.imdb;if(+z.mdl>0&&+z.mdl<=10&&!x.md)x.md=+z.mdl;if(+z.episodes>x.ec)x.ec=+z.episodes;
-  if(had&&had.id!==z.id)AK.set(z.id,had.id);if(!had){T.push(x);by.set(x.id,x);P.set(x.id,['',String(z.people||''),String(z.released||''),''])}}};
+  if(had&&had.id!==z.id){AK.set(z.id,had.id);if(L[z.language])had.l=z.language;if(!had.m)had.m=+z.minutes||0;if(!had.g)had.g=gcode((z.genres||[]).join(','))}if(!had){T.push(x);by.set(x.id,x);P.set(x.id,['',String(z.people||''),String(z.released||''),''])}}};
 const load=async()=>{gen('seasons.json',4e4).then(a=>{for(const[i,z]of a)SZ[i]=z;szOn=true;noteZ();draw()}).catch(()=>{});try{addRows(await gen('titles.json',5e6,v=>bar(v*.5)));draw();
  const m=await gen('titles-more.json',3.6e6,v=>bar(.5+v*.2));addRows(m);try{addNew(await gen('new-titles.json',1e5))}catch{}full=true;
  for(const r of await gen('people.json',9.4e6,v=>bar(.7+v*.3)))P.set(r[0],[r[1],r[2],r[3]||'',r[4]||'']);peopleOn=true;$('load').hidden=true;tasteKey='';realias();noteZ();draw()}
